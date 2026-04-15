@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Om Sri Raghavendra Travels</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c518;
+    --deep-gold: #d4a017;
+    --saffron: #ff6b00;
+    --magenta: #c2185b;
+    --deep-brown: #1a0a00;
+    --cream: #fff8e7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: var(--deep-brown);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* Animated background */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(245,197,24,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 100%, rgba(194,24,91,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 0%, rgba(255,107,0,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #1a0a00 0%, #2d1200 50%, #180600 100%);
+  }
+  .bg-circle {
+    position: fixed; border-radius: 50%;
+    border: 1px solid rgba(245,197,24,0.07);
+    animation: rotate-slow 20s linear infinite;
+  }
+  .bg-circle:nth-child(1) { width: 700px; height: 700px; top: -200px; right: -200px; }
+  .bg-circle:nth-child(2) { width: 500px; height: 500px; bottom: -150px; left: -150px; animation-direction: reverse; animation-duration: 15s; }
+  @keyframes rotate-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  /* Floating particles */
+  .particle {
+    position: fixed; pointer-events: none;
+    animation: float-particle linear infinite;
+    opacity: 0;
+    font-size: 16px;
+    z-index: 0;
+  }
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Main card */
+  .login-wrapper {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 460px; padding: 20px;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(60px) scale(0.95); }
+    to { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .login-card {
+    background: linear-gradient(145deg, rgba(40,18,0,0.95), rgba(26,10,0,0.98));
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 24px; padding: 48px 40px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(245,197,24,0.05);
+    backdrop-filter: blur(20px);
+  }
+
+  /* Header */
+  .card-header { text-align: center; margin-bottom: 36px; }
+  .card-logo {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin: 0 auto 16px;
+    box-shadow: 0 8px 30px rgba(245,197,24,0.35);
+  }
+  .card-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px; color: var(--cream); margin-bottom: 6px;
+  }
+  .card-sub { font-size: 13px; color: rgba(255,248,231,0.5); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* Tabs */
+  .role-tabs {
+    display: flex; gap: 8px; margin-bottom: 32px;
+    background: rgba(255,255,255,0.04); border-radius: 12px; padding: 4px;
+  }
+  .role-tab {
+    flex: 1; padding: 10px; border: none; border-radius: 10px; cursor: pointer;
+    font-size: 13px; font-family: 'Poppins', sans-serif;
+    font-weight: 500; letter-spacing: 1px; transition: all 0.3s;
+    background: transparent; color: rgba(255,248,231,0.5);
+  }
+  .role-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--deep-gold));
+    color: var(--deep-brown); font-weight: 700;
+    box-shadow: 0 4px 15px rgba(245,197,24,0.3);
+  }
+
+  /* Form elements */
+  .form-group { margin-bottom: 20px; }
+  label {
+    display: block; font-size: 12px; letter-spacing: 2px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 8px; font-weight: 500;
+  }
+  .input-wrap {
+    position: relative;
+  }
+  .input-icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; pointer-events: none;
+  }
+  input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+    width: 100%; padding: 14px 16px 14px 48px;
+    background: rgba(255,255,255,0.05); border: 1.5px solid rgba(245,197,24,0.15);
+    border-radius: 12px; color: var(--cream); font-size: 15px;
+    font-family: 'Poppins', sans-serif; transition: all 0.3s; outline: none;
+  }
+  input::placeholder { color: rgba(255,248,231,0.3); }
+  input:focus {
+    border-color: var(--gold);
+    background: rgba(245,197,24,0.05);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.1);
+  }
+
+  .password-toggle {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    cursor: pointer; font-size: 18px; color: rgba(255,248,231,0.4);
+    transition: color 0.3s; background: none; border: none; padding: 0;
+  }
+  .password-toggle:hover { color: var(--gold); }
+
+  .row-2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .remember input[type="checkbox"] {
+    width: 16px; height: 16px; padding: 0; accent-color: var(--gold); cursor: pointer;
+  }
+  .remember span { font-size: 13px; color: rgba(255,248,231,0.6); }
+  .forgot { font-size: 13px; color: var(--gold); text-decoration: none; transition: opacity 0.3s; }
+  .forgot:hover { opacity: 0.7; }
+
+  .btn-login {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--saffron) 100%);
+    color: var(--deep-brown); border: none; border-radius: 12px;
+    font-size: 16px; font-weight: 700; letter-spacing: 2px; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s; text-transform: uppercase;
+    box-shadow: 0 8px 25px rgba(245,197,24,0.3);
+    position: relative; overflow: hidden;
+  }
+  .btn-login::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  .btn-login:hover::before { left: 100%; }
+  .btn-login:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(245,197,24,0.4); }
+  .btn-login:active { transform: translateY(0); }
+
+  .divider-or {
+    display: flex; align-items: center; gap: 16px; margin: 24px 0;
+  }
+  .divider-or::before, .divider-or::after {
+    content: ''; flex: 1; height: 1px; background: rgba(245,197,24,0.15);
+  }
+  .divider-or span { font-size: 12px; color: rgba(255,248,231,0.4); letter-spacing: 2px; }
+
+  .social-btns { display: flex; gap: 12px; }
+  .social-btn {
+    flex: 1; padding: 12px; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid rgba(245,197,24,0.15);
+    background: rgba(255,255,255,0.03); color: var(--cream);
+    font-size: 13px; font-family: 'Poppins', sans-serif; font-weight: 500;
+    transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .social-btn:hover { border-color: var(--gold); background: rgba(245,197,24,0.06); }
+
+  .signup-link {
+    text-align: center; margin-top: 28px; font-size: 14px; color: rgba(255,248,231,0.5);
+  }
+  .signup-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .signup-link a:hover { text-decoration: underline; }
+
+  .home-link {
+    text-align: center; margin-top: 16px;
+  }
+  .home-link a {
+    font-size: 13px; color: rgba(255,248,231,0.4); text-decoration: none; transition: color 0.3s;
+  }
+  .home-link a:hover { color: var(--cream); }
+
+  /* Error / success */
+  .msg { display: none; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; }
+  .msg.error { background: rgba(194,24,91,0.15); border: 1px solid rgba(194,24,91,0.4); color: #f48fb1; }
+  .msg.success { background: rgba(76,175,80,0.15); border: 1px solid rgba(76,175,80,0.4); color: #a5d6a7; }
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="bg-circle"></div>
+<div class="bg-circle"></div>
+
+<!-- Floating OM symbols -->
+<script>
+  const symbols = ['ॐ','🕉️','✨','🌸'];
+  for(let i=0; i<8; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = symbols[i % symbols.length];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (8 + Math.random()*12) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    document.body.appendChild(p);
+  }
+</script>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="card-header">
+      <div class="card-logo">ॐ</div>
+      <h1 class="card-title">Welcome Back</h1>
+      <p class="card-sub">Om Sri Raghavendra Travels</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setRole('user', this)">👤 Traveller</button>
+      <button class="role-tab" onclick="setRole('admin', this)">🔐 Admin</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <div class="form-group">
+      <label>Phone / Email</label>
+      <div class="input-wrap">
+        <span class="input-icon">📱</span>
+        <input type="text" id="identifier" placeholder="98431 54549 or email@example.com">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="password" placeholder="Enter your password">
+        <button class="password-toggle" onclick="togglePass()" id="eyeBtn">👁️</button>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <label class="remember">
+        <input type="checkbox"> <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">🚌 Sign In</button>
+
+    <div class="divider-or"><span>OR CONTINUE WITH</span></div>
+
+    <div class="social-btns">
+      <button class="social-btn">🔵 Google</button>
+      <button class="social-btn">📘 Facebook</button>
+    </div>
+
+    <div class="signup-link">
+      New here? <a href="./Signup.html">Create an account →</a>
+    </div>
+    <div class="home-link">
+      <a href="./Home.html">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentRole = 'user';
+
+  function setRole(role, btn) {
+    currentRole = role;
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const ph = document.getElementById('identifier');
+    ph.placeholder = role === 'admin' ? 'Admin username or email' : '98431 54549 or email@example.com';
+  }
+
+  function togglePass() {
+    const inp = document.getElementById('password');
+    const btn = document.getElementById('eyeBtn');
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁️'; }
+  }
+
+  function showMsg(text, type) {
+    const m = document.getElementById('msg');
+    m.textContent = text; m.className = 'msg ' + type;
+    m.style.display = 'block';
+    setTimeout(() => { m.style.display = 'none'; }, 3500);
+  }
+
+  function handleLogin() {
+    const id = document.getElementById('identifier').value.trim();
+    const pw = document.getElementById('password').value;
+    if (!id || !pw) { showMsg('⚠️ Please fill in all fields.', 'error'); return; }
+    if (pw.length < 6) { showMsg('⚠️ Password must be at least 6 characters.', 'error'); return; }
+    // Simulate login
+    showMsg('✅ Logging in... Welcome to Om Sri Raghavendra Travels!', 'success');
+    setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+  }
+
+  // Enter key
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+</body>
+</html>

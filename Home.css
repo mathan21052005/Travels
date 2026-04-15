@@ -1,0 +1,326 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cinzel+Decorative:wght@400;700&family=Playfair+Display&display=swap');
+
+/* ===== ROOT COLORS ===== */
+:root {
+  --gold: #f5c518;
+  --deep-gold: #d4a017;
+  --saffron: #ff6b00;
+  --magenta: #c2185b;
+  --deep-brown: #1a0a00;
+  --cream: #fff8e7;
+  --white: #ffffff;
+}
+
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--deep-brown);
+  color:var(--cream);
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:999;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 40px;
+  background:rgba(26,10,0,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.om{
+  font-size:28px;
+  color:var(--gold);
+  text-shadow:0 0 10px var(--gold);
+}
+
+.brand{
+  font-family:'Cinzel Decorative',serif;
+  font-size:14px;
+}
+
+.brand span{
+  color:var(--gold);
+  display:block;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* NAV LINKS */
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--cream);
+  position:relative;
+  transition:0.3s;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:var(--gold);
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* BUTTONS */
+.nav-cta a{
+  padding:8px 20px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:13px;
+  margin-left:10px;
+}
+
+.btn-outline{
+  border:2px solid var(--gold);
+  color:var(--gold);
+}
+
+.btn-outline:hover{
+  background:var(--gold);
+  color:black;
+}
+
+.btn-fill{
+  background:var(--saffron);
+  color:white;
+}
+
+.btn-fill:hover{
+  background:#e65c00;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding-top:80px;
+  position:relative;
+  background:linear-gradient(160deg,#1a0a00,#2d1200);
+}
+
+.hero-bg-pattern{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(245,197,24,0.1), transparent),
+    radial-gradient(circle at 80% 20%, rgba(255,107,0,0.1), transparent);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:60px;
+  background:linear-gradient(45deg,var(--gold),#fff,var(--deep-gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-subtitle{
+  color:var(--saffron);
+  letter-spacing:4px;
+  margin:10px 0;
+}
+
+.hero-tagline{
+  opacity:0.7;
+  margin:15px 0;
+  font-style:italic;
+}
+
+/* BADGES */
+.hero-badges{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.badge{
+  background:rgba(245,197,24,0.1);
+  border:1px solid var(--gold);
+  padding:6px 15px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+/* HERO BUTTONS */
+.btn-hero{
+  padding:12px 30px;
+  border-radius:30px;
+  text-decoration:none;
+  margin:10px;
+  display:inline-block;
+}
+
+.btn-hero-gold{
+  background:linear-gradient(45deg,var(--gold),var(--deep-gold));
+  color:black;
+}
+
+.btn-hero-ghost{
+  border:1px solid white;
+  color:white;
+}
+
+/* ===== BUS STRIP ===== */
+.bus-strip{
+  background:linear-gradient(45deg,var(--gold),var(--saffron));
+  padding:20px;
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  text-align:center;
+}
+
+.stat-num{
+  font-size:28px;
+  font-weight:bold;
+}
+
+.stat-lbl{
+  font-size:12px;
+}
+
+/* ===== SECTION ===== */
+section{
+  padding:80px 40px;
+}
+
+.section-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:40px;
+}
+
+.section-title span{
+  color:var(--gold);
+}
+
+.divider{
+  width:80px;
+  height:3px;
+  background:linear-gradient(to right,var(--gold),var(--saffron));
+  margin:10px 0;
+}
+
+/* ===== SERVICES ===== */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.service-card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 20px rgba(245,197,24,0.4);
+}
+
+.service-name{
+  color:var(--gold);
+  margin:10px 0;
+}
+
+/* ===== GALLERY ===== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.gallery-item img{
+  width:100%;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.08);
+}
+
+/* ===== CONTACT ===== */
+.contact-grid{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:30px;
+}
+
+.contact-card{
+  padding:25px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+}
+
+.contact-card:hover{
+  border:1px solid var(--gold);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#0d0500;
+  padding:20px;
+  text-align:center;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hero-title{font-size:36px;}
+}

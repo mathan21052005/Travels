@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — Om Sri Raghavendra Travels</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c518;
+    --deep-gold: #d4a017;
+    --saffron: #ff6b00;
+    --magenta: #c2185b;
+    --deep-brown: #1a0a00;
+    --cream: #fff8e7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: var(--deep-brown);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow-x: hidden;
+    padding: 20px 0;
+  }
+
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(245,197,24,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(194,24,91,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,107,0,0.05) 0%, transparent 60%),
+      linear-gradient(160deg, #1a0a00 0%, #2d1200 50%, #180600 100%);
+  }
+
+  /* Step progress bar */
+  .steps-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,10,0,0.95); border-bottom: 1px solid rgba(245,197,24,0.15);
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: center; gap: 0;
+  }
+  .step-item {
+    display: flex; align-items: center; gap: 10px; flex: 1; max-width: 180px;
+    justify-content: center;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; transition: all 0.4s;
+    border: 2px solid rgba(245,197,24,0.2); color: rgba(255,248,231,0.3);
+    background: transparent; flex-shrink: 0;
+  }
+  .step-num.active { background: var(--gold); color: var(--deep-brown); border-color: var(--gold); box-shadow: 0 0 15px rgba(245,197,24,0.4); }
+  .step-num.done { background: var(--saffron); color: white; border-color: var(--saffron); }
+  .step-label { font-size: 12px; color: rgba(255,248,231,0.4); letter-spacing: 1px; display: none; }
+  @media(min-width:480px){ .step-label { display: block; } }
+  .step-label.active { color: var(--gold); }
+  .step-connector { flex: 0.5; height: 2px; background: rgba(245,197,24,0.15); transition: background 0.4s; }
+  .step-connector.done { background: var(--saffron); }
+
+  /* Card */
+  .signup-wrapper {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 500px; padding: 80px 20px 20px;
+    animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(50px) scale(0.97); }
+    to { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .signup-card {
+    background: linear-gradient(145deg, rgba(40,18,0,0.97), rgba(26,10,0,0.99));
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 24px; padding: 40px 36px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(245,197,24,0.04);
+  }
+
+  /* Step panels */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0; transform: translateX(20px)} to{opacity:1; transform: translateX(0)} }
+
+  .panel-header { margin-bottom: 28px; }
+  .panel-header .step-emoji { font-size: 36px; display: block; margin-bottom: 12px; }
+  .panel-header h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px; color: var(--cream); margin-bottom: 6px;
+  }
+  .panel-header p { font-size: 13px; color: rgba(255,248,231,0.5); line-height: 1.6; }
+
+  /* Form */
+  .form-group { margin-bottom: 18px; }
+  label {
+    display: block; font-size: 11px; letter-spacing: 2px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 7px; font-weight: 500;
+  }
+  .input-wrap { position: relative; }
+  .input-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 17px; pointer-events: none;
+  }
+  input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select {
+    width: 100%; padding: 13px 14px 13px 46px;
+    background: rgba(255,255,255,0.05); border: 1.5px solid rgba(245,197,24,0.15);
+    border-radius: 11px; color: var(--cream); font-size: 14px;
+    font-family: 'Poppins', sans-serif; transition: all 0.3s; outline: none;
+  }
+  select { cursor: pointer; }
+  select option { background: #2d1200; color: var(--cream); }
+  input::placeholder { color: rgba(255,248,231,0.3); }
+  input:focus, select:focus {
+    border-color: var(--gold); background: rgba(245,197,24,0.05);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.1);
+  }
+
+  .row-2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Password strength */
+  .strength-bar {
+    height: 4px; border-radius: 2px; background: rgba(255,255,255,0.08);
+    margin-top: 8px; overflow: hidden;
+  }
+  .strength-fill {
+    height: 100%; border-radius: 2px; transition: all 0.4s;
+    width: 0%;
+  }
+  .strength-text { font-size: 11px; margin-top: 4px; font-weight: 600; }
+
+  .pw-toggle {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    cursor: pointer; font-size: 17px; color: rgba(255,248,231,0.4);
+    transition: color 0.3s; background: none; border: none; padding: 0;
+  }
+  .pw-toggle:hover { color: var(--gold); }
+
+  /* Checkbox */
+  .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); margin-top: 2px; flex-shrink: 0; padding: 0; background: transparent; border: none; }
+  .checkbox-group span { font-size: 13px; color: rgba(255,248,231,0.6); line-height: 1.5; }
+  .checkbox-group a { color: var(--gold); text-decoration: none; }
+
+  /* Buttons */
+  .btn-next {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    color: var(--deep-brown); border: none; border-radius: 11px;
+    font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: all 0.3s;
+    box-shadow: 0 6px 22px rgba(245,197,24,0.3);
+  }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245,197,24,0.4); }
+
+  .btn-back {
+    width: 100%; padding: 13px; margin-top: 10px;
+    background: transparent; color: rgba(255,248,231,0.5);
+    border: 1.5px solid rgba(255,255,255,0.1); border-radius: 11px;
+    font-size: 14px; cursor: pointer; transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+  }
+  .btn-back:hover { border-color: rgba(245,197,24,0.3); color: var(--cream); }
+
+  /* OTP boxes */
+  .otp-row { display: flex; gap: 10px; justify-content: center; margin: 24px 0; }
+  .otp-box {
+    width: 52px; height: 56px; text-align: center;
+    background: rgba(255,255,255,0.05); border: 1.5px solid rgba(245,197,24,0.2);
+    border-radius: 10px; color: var(--cream); font-size: 22px; font-weight: 700;
+    outline: none; transition: all 0.3s; font-family: 'Poppins', sans-serif;
+    padding: 0;
+  }
+  .otp-box:focus { border-color: var(--gold); background: rgba(245,197,24,0.08); box-shadow: 0 0 0 3px rgba(245,197,24,0.1); }
+
+  /* Success panel */
+  .success-panel { text-align: center; padding: 20px 0; }
+  .success-ring {
+    width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 24px;
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    box-shadow: 0 0 0 12px rgba(245,197,24,0.1), 0 0 0 24px rgba(245,197,24,0.05);
+    animation: pop 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+  .success-title { font-family: 'Cinzel Decorative', serif; font-size: 22px; color: var(--gold); margin-bottom: 12px; }
+  .success-sub { font-size: 14px; color: rgba(255,248,231,0.6); margin-bottom: 32px; line-height: 1.7; }
+
+  /* Msg */
+  .msg { display: none; padding: 11px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+  .msg.error { background: rgba(194,24,91,0.15); border: 1px solid rgba(194,24,91,0.4); color: #f48fb1; }
+  .msg.success { background: rgba(76,175,80,0.15); border: 1px solid rgba(76,175,80,0.4); color: #a5d6a7; }
+
+  .login-link { text-align: center; margin-top: 24px; font-size: 14px; color: rgba(255,248,231,0.5); }
+  .login-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+
+<!-- Step bar -->
+<div class="steps-bar">
+  <div class="step-item">
+    <div class="step-num active" id="sn1">1</div>
+    <span class="step-label active" id="sl1">Account</span>
+  </div>
+  <div class="step-connector" id="sc1"></div>
+  <div class="step-item">
+    <div class="step-num" id="sn2">2</div>
+    <span class="step-label" id="sl2">Verify</span>
+  </div>
+  <div class="step-connector" id="sc2"></div>
+  <div class="step-item">
+    <div class="step-num" id="sn3">3</div>
+    <span class="step-label" id="sl3">Profile</span>
+  </div>
+  <div class="step-connector" id="sc3"></div>
+  <div class="step-item">
+    <div class="step-num" id="sn4">4</div>
+    <span class="step-label" id="sl4">Done</span>
+  </div>
+</div>
+
+<div class="signup-wrapper">
+  <div class="signup-card">
+
+    <!-- STEP 1: Account -->
+    <div class="step-panel active" id="panel1">
+      <div class="panel-header">
+        <span class="step-emoji">🚌</span>
+        <h2>Create Account</h2>
+        <p>Join Om Sri Raghavendra Travels — your reliable travel partner across Tamil Nadu.</p>
+      </div>
+      <div id="msg1" class="msg"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="name" placeholder="e.g. M. Mathan">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <div class="input-wrap">
+          <span class="input-icon">📱</span>
+          <input type="tel" id="phone" placeholder="98431 54549">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="pw" placeholder="Min. 8 characters" oninput="checkStrength(this.value)">
+          <button class="pw-toggle" onclick="togglePw('pw', this)">👁️</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="sfill"></div></div>
+        <div class="strength-text" id="stext" style="color:rgba(255,248,231,0.4)"></div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔐</span>
+          <input type="password" id="pw2" placeholder="Re-enter password">
+          <button class="pw-toggle" onclick="togglePw('pw2', this)">👁️</button>
+        </div>
+      </div>
+      <button class="btn-next" onclick="goStep2()">Continue →</button>
+      <div class="login-link" style="margin-top:20px;">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+
+    <!-- STEP 2: Verify OTP -->
+    <div class="step-panel" id="panel2">
+      <div class="panel-header">
+        <span class="step-emoji">📲</span>
+        <h2>Verify Mobile</h2>
+        <p id="otp-desc">We've sent a 6-digit OTP to your mobile number. Please enter it below.</p>
+      </div>
+      <div id="msg2" class="msg"></div>
+      <div class="otp-row">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,1)">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,2)">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,3)">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,4)">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,5)">
+        <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this,6)">
+      </div>
+      <p style="text-align:center; font-size:13px; color:rgba(255,248,231,0.4); margin-bottom:24px;">
+        Didn't receive? <a href="#" onclick="resendOtp()" style="color:var(--gold);">Resend OTP</a>
+        <span id="timer" style="color:var(--saffron); margin-left:6px;"></span>
+      </p>
+      <button class="btn-next" onclick="goStep3()">Verify & Continue →</button>
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+    </div>
+
+    <!-- STEP 3: Profile -->
+    <div class="step-panel" id="panel3">
+      <div class="panel-header">
+        <span class="step-emoji">✏️</span>
+        <h2>Your Profile</h2>
+        <p>Tell us a bit more so we can personalise your travel experience.</p>
+      </div>
+      <div id="msg3" class="msg"></div>
+      <div class="row-2-cols">
+        <div class="form-group">
+          <label>City / Town</label>
+          <div class="input-wrap">
+            <span class="input-icon">📍</span>
+            <input type="text" id="city" placeholder="e.g. Madurai">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <div class="input-wrap">
+            <span class="input-icon">🗺️</span>
+            <input type="text" id="district" placeholder="e.g. Virudhunagar">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Tour Type</label>
+        <div class="input-wrap">
+          <span class="input-icon">🚌</span>
+          <select id="tourtype">
+            <option value="">-- Select --</option>
+            <option>Pilgrimage / Temple Tour</option>
+            <option>Family Outing / Picnic</option>
+            <option>School / College Trip</option>
+            <option>Wedding Transport</option>
+            <option>Hill Station / Resort</option>
+            <option>Corporate Outing</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>How did you hear about us?</label>
+        <div class="input-wrap">
+          <span class="input-icon">💬</span>
+          <select id="source">
+            <option value="">-- Select --</option>
+            <option>Friend / Family Referral</option>
+            <option>WhatsApp</option>
+            <option>Facebook</option>
+            <option>Google Search</option>
+            <option>Saw the Bus</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms">
+        <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a> of Om Sri Raghavendra Travels.</span>
+      </div>
+      <button class="btn-next" onclick="goStep4()">🙏 Complete Registration</button>
+      <button class="btn-back" onclick="goTo(2)">← Back</button>
+    </div>
+
+    <!-- STEP 4: Success -->
+    <div class="step-panel" id="panel4">
+      <div class="success-panel">
+        <div class="success-ring">🎉</div>
+        <h2 class="success-title">Welcome Aboard!</h2>
+        <p class="success-sub" id="success-msg">
+          Your account has been created successfully!<br>
+          You're now part of the Om Sri Raghavendra Travels family. 🙏
+        </p>
+        <a href="index.html" class="btn-next" style="display:block; text-decoration:none; text-align:center; padding:15px;">
+          🚌 Explore Trips
+        </a>
+        <a href="login.html" class="btn-back" style="display:block; margin-top:10px; text-decoration:none; text-align:center; padding:13px; border:1.5px solid rgba(255,255,255,0.1); border-radius:11px; color:rgba(255,248,231,0.5); font-size:14px;">
+          Go to Login
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function goTo(step) {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel' + step).classList.add('active');
+    // Update step bar
+    for(let i=1; i<=4; i++){
+      const sn = document.getElementById('sn'+i);
+      const sl = document.getElementById('sl'+i);
+      if(i < step){ sn.className='step-num done'; sn.textContent='✓'; sl.className='step-label'; }
+      else if(i === step){ sn.className='step-num active'; sn.textContent=i; sl.className='step-label active'; }
+      else { sn.className='step-num'; sn.textContent=i; sl.className='step-label'; }
+      if(i < 4){
+        const sc = document.getElementById('sc'+i);
+        sc.className = i < step ? 'step-connector done' : 'step-connector';
+      }
+    }
+  }
+
+  function showMsg(id, text, type) {
+    const m = document.getElementById('msg'+id);
+    m.textContent = text; m.className = 'msg '+type; m.style.display = 'block';
+    setTimeout(() => m.style.display = 'none', 3500);
+  }
+
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    if(inp.type==='password'){ inp.type='text'; btn.textContent='🙈'; }
+    else { inp.type='password'; btn.textContent='👁️'; }
+  }
+
+  function checkStrength(val) {
+    const fill = document.getElementById('sfill');
+    const text = document.getElementById('stext');
+    let score = 0;
+    if(val.length >= 8) score++;
+    if(/[A-Z]/.test(val)) score++;
+    if(/[0-9]/.test(val)) score++;
+    if(/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      {w:'0%', c:'transparent', t:''},
+      {w:'25%', c:'#e53935', t:'Weak'},
+      {w:'50%', c:'#ff9800', t:'Fair'},
+      {w:'75%', c:'#43a047', t:'Good'},
+      {w:'100%', c:'#00bcd4', t:'Strong ✓'}
+    ];
+    const l = levels[score];
+    fill.style.width=l.w; fill.style.background=l.c;
+    text.textContent=l.t; text.style.color=l.c;
+  }
+
+  function goStep2() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pw = document.getElementById('pw').value;
+    const pw2 = document.getElementById('pw2').value;
+    if(!name||!phone||!email||!pw) { showMsg(1,'⚠️ Please fill all fields.','error'); return; }
+    if(pw.length < 8) { showMsg(1,'⚠️ Password must be at least 8 characters.','error'); return; }
+    if(pw !== pw2) { showMsg(1,'⚠️ Passwords do not match.','error'); return; }
+    document.getElementById('otp-desc').textContent = `We've sent a 6-digit OTP to ${phone}. Please enter it below.`;
+    goTo(2);
+    startTimer();
+  }
+
+  let timerInterval;
+  function startTimer() {
+    let t = 30;
+    document.getElementById('timer').textContent = `(${t}s)`;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      t--;
+      document.getElementById('timer').textContent = t > 0 ? `(${t}s)` : '';
+      if(t <= 0) clearInterval(timerInterval);
+    }, 1000);
+  }
+
+  function resendOtp() { startTimer(); showMsg(2,'✅ OTP resent!','success'); }
+
+  const otpBoxes = document.querySelectorAll('.otp-box');
+  function otpMove(inp, idx) {
+    inp.value = inp.value.replace(/\D/g,'');
+    if(inp.value && idx < 6) otpBoxes[idx].focus();
+  }
+  otpBoxes.forEach((box, i) => {
+    box.addEventListener('keydown', e => {
+      if(e.key==='Backspace' && !box.value && i > 0) otpBoxes[i-1].focus();
+    });
+  });
+
+  function goStep3() {
+    const otp = Array.from(otpBoxes).map(b=>b.value).join('');
+    if(otp.length < 6) { showMsg(2,'⚠️ Please enter the complete 6-digit OTP.','error'); return; }
+    goTo(3);
+  }
+
+  function goStep4() {
+    const terms = document.getElementById('terms').checked;
+    if(!terms) { showMsg(3,'⚠️ Please accept Terms & Conditions to proceed.','error'); return; }
+    const name = document.getElementById('name').value;
+    document.getElementById('success-msg').innerHTML =
+      `Welcome, <strong style="color:var(--gold)">${name}</strong>!<br>
+       Your account is ready. Start booking your next journey with<br>
+       <strong>Om Sri Raghavendra Travels</strong>. 🙏`;
+    goTo(4);
+  }
+</script>
+</body>
+</html>
